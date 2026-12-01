@@ -15,7 +15,7 @@ config = context.config
 
 section = config.config_ini_section
 
-db_config = DBConfig()
+db_config = DBConfig() # type: ignore
 
 config.set_section_option(section, "USER_DB", db_condig.user.get_secret_value())
 config.set_section_option(section, "PASSWORD_DB", db_condig.password.get_secret_value())

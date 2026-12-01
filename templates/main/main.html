@@ -27,6 +27,14 @@
     {% endif %}
     </div>
 
+    <ul>
+    {% for i in sights %}
+    <li>
+        <img src="{{ image.pictures.url }}">
+    </li>
+    </ul>
+
+
     <script src="{{ url_for('static', path='js/main.js') }}"></script>
 </body>
 </html>

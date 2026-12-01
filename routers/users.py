@@ -23,7 +23,7 @@ import jwt
 
 router = APIRouter(prefix="/users", tags=["Пользователи"])
 
-jwt_config = JWTConfig()
+jwt_config = JWTConfig() # type: ignore
 
 
 templates = Jinja2Templates(directory="templates")
@@ -43,7 +43,7 @@ def registration_user(username: Annotated[str, Form(min_length=3, max_length=20)
                       password: Annotated[str, Form(min_length=8, max_length=20)],
                       confirm: Annotated[str, Form(min_length=8, max_length=20)],
                       request: Request,
-                      db: DB):
+                      db: DB): # type: ignore
     try:
         data = UserShema(username=username, 
                      password=password, 
@@ -73,7 +73,7 @@ def get_auth_page(request: Request,
 def auth_user(username: Annotated[str, Form(min_length=3, max_length=20)],
               password: Annotated[str, Form(min_length=8, max_length=20)],
               request: Request,
-              db: DB):
+              db: DB): # type: ignore
     try:
         data = UserAuthShema(username=username, 
                              password=password)
@@ -98,7 +98,7 @@ def auth_user(username: Annotated[str, Form(min_length=3, max_length=20)],
 #Профиль
 @router.get("/profile")
 def get_profile_page(request: Request,
-                     db: DB,
+                     db: DB, # type: ignore
                      cookie: CHECK_COOKIE,
                      have_cookie: HAVE_COOKIE):
     user = db.execute(select(UserModel).where(UserModel.id == cookie)).scalar_one_or_none()
@@ -114,7 +114,7 @@ def get_profile_page(request: Request,
 #Новый логин
 @router.post("/new_username")
 def new_username(username: Annotated[str, Form(min_length=3, max_length=20)],
-                 db: DB,
+                 db: DB, # type: ignore
                  cookie: CHECK_COOKIE,
                  request: Request):
     from shemas.users import UserEditUsernameModel as UEUShema
@@ -131,7 +131,7 @@ def new_username(username: Annotated[str, Form(min_length=3, max_length=20)],
 #Новый пароль
 @router.post("/new_password")
 def new_password(password: Annotated[str, Form(min_length=8, max_length=20)],
-                 db: DB,
+                 db: DB, # type: ignore
                  cookie: CHECK_COOKIE,
                  request: Request):
     from shemas.users import UserEditPasswordModel as UEPShema
